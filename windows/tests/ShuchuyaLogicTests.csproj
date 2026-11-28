@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ShuchuyaLogicTests</AssemblyName>
+    <RootNamespace>Shuchuya.LogicTests</RootNamespace>
+  </PropertyGroup>
+
+  <!-- アプリ本体の純粋ロジックをそのままリンクして検証する -->
+  <ItemGroup>
+    <Compile Include="../TimerLogic.cs" Link="TimerLogic.cs" />
+  </ItemGroup>
+
+</Project>
