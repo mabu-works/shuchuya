@@ -1,0 +1,10 @@
+.vercel
+.env*
+node_modules/
+dist/
+windows/bin/
+windows/obj/
+windows/dist/
+windows/tests/bin/
+windows/tests/obj/
+*.log

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  web-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax-check the web app scripts
+        run: |
+          node --check timer-core.js
+          node --check app.js
+          node --check sw.js
+      - name: Run web unit tests
+        run: npm test
+
+  windows-build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Run Windows logic tests
+        run: dotnet run --project windows/tests/ShuchuyaLogicTests.csproj -c Release
+      - name: Build the Windows app
+        run: dotnet build windows/Shuchuya.csproj -c Release
