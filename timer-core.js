@@ -37,7 +37,7 @@ function sanitizeSettings(raw) {
   };
 }
 
-// 保存済み JSON 文字列から設定を読む。壊れていれば既定値を返す。
+// 💾 保存済み JSON 文字列から設定を読む。壊れていれば既定値を返す。
 function parseSettings(jsonText) {
   try {
     return sanitizeSettings(JSON.parse(jsonText || "{}"));
@@ -46,7 +46,7 @@ function parseSettings(jsonText) {
   }
 }
 
-// 保存済み JSON 文字列から統計を読む。壊れていれば空オブジェクトを返す。
+// 💾 保存済み JSON 文字列から統計を読む。壊れていれば空オブジェクトを返す。
 function parseStats(jsonText) {
   try {
     const parsed = JSON.parse(jsonText || "{}");
@@ -77,19 +77,19 @@ function formatTime(totalSec) {
   return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
 }
 
-// 状態ラベル（実行中 / 一時停止中 / 待機中）
+// 📊 状態ラベル（実行中 / 一時停止中 / 待機中）
 function stateLabel(running, remainSec, totalSec) {
   if (running) return "実行中";
   return remainSec < totalSec ? "一時停止中" : "待機中";
 }
 
-// 開始・一時停止ボタンのラベル
+// 🔘 開始・一時停止ボタンのラベル
 function startButtonLabel(running, remainSec, totalSec) {
   if (running) return "⏸ 一時停止";
   return remainSec < totalSec ? "▶ 再開" : "▶ 開始";
 }
 
-// タブタイトル。待機中（集中フェーズの初期状態）だけ既定タイトルに戻す。
+// 🏷️ タブタイトル。待機中（集中フェーズの初期状態）だけ既定タイトルに戻す。
 function tabTitle(state, defaultTitle) {
   if (!state.running && state.remainSec === state.totalSec && state.phase === "work") {
     return defaultTitle;
@@ -144,7 +144,7 @@ class FocusTimer {
     this.remainSec = this.totalSec;
   }
 
-  // 残り時間を再計算する。フェーズが終わっていたら次のフェーズへ
+  // 🧮 残り時間を再計算する。フェーズが終わっていたら次のフェーズへ
   // 自動で切り替えて開始し、終了したフェーズ名（"work" | "break"）を返す。
   // まだ終わっていなければ null を返す。
   tick() {
@@ -159,7 +159,7 @@ class FocusTimer {
     return ended;
   }
 
-  // 設定変更の反映。待機・一時停止中は現在のフェーズの長さで
+  // ⚙️ 設定変更の反映。待機・一時停止中は現在のフェーズの長さで
   // 残り時間をリセットし、実行中は次のフェーズから反映される。
   applySettings() {
     if (this.running) return;
@@ -177,7 +177,7 @@ class FocusTimer {
 // 📊 統計
 // ------------------------------------------
 
-// 集中セッション1回分をその日の記録へ加える。加算する分数は
+// 🍅 集中セッション1回分をその日の記録へ加える。加算する分数は
 // 完了時点の設定値（集中分数）を使う。
 function recordWorkSession(stats, date, workMinutes) {
   const key = dateKey(date);
@@ -191,7 +191,7 @@ function todayStats(stats, date) {
   return stats[dateKey(date)] || { sessions: 0, minutes: 0 };
 }
 
-// 今日を含む直近7日分を古い順に返す。棒グラフ用の高さ（%）付き。
+// 📅 今日を含む直近7日分を古い順に返す。棒グラフ用の高さ（%）付き。
 function buildWeek(stats, today) {
   const days = [];
   for (let i = 6; i >= 0; i--) {

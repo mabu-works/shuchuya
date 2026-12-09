@@ -1,12 +1,12 @@
 /* ============================================================
-   しゅうちゅうや ― スタイル
-   層構成: 1. デザイントークン / 2. ベース / 3. レイアウト
-           4. コンポーネント / 5. ユーティリティ・モーション
+   🎨 しゅうちゅうや ― スタイル
+   層構成: デザイントークン / ベース / レイアウト
+           コンポーネント / ユーティリティ・モーション
    配色は従来のダーク基調を維持し、ライトは
    [data-theme="light"] でトークンを上書きする。
    ============================================================ */
 
-/* ---------- 1. デザイントークン ---------- */
+/* ---------- 🎨 デザイントークン ---------- */
 :root {
   --bg: #0a0f1c;
   --panel: #111a2c;
@@ -41,7 +41,7 @@
   color-scheme: light;
 }
 
-/* ---------- 2. ベース ---------- */
+/* ---------- 🧱 ベース ---------- */
 * {
   box-sizing: border-box;
 }
@@ -84,7 +84,7 @@ ul {
   list-style: none;
 }
 
-/* ---------- 3. レイアウト ---------- */
+/* ---------- 📐 レイアウト ---------- */
 .wrap {
   max-width: var(--content-width);
   margin: 0 auto;
@@ -128,8 +128,8 @@ main {
   border: 0;
 }
 
-/* ---------- 4. コンポーネント ---------- */
-/* トップバー */
+/* ---------- 🧩 コンポーネント ---------- */
+/* 🧭 トップバー */
 .topbar {
   position: sticky;
   top: 0;
@@ -199,7 +199,7 @@ main {
   display: none;
 }
 
-/* ヘッダー */
+/* 📑 ヘッダー */
 .hero {
   text-align: center;
   padding: 30px 16px 10px;
@@ -236,7 +236,7 @@ main {
   font-size: 0.9rem;
 }
 
-/* パネル */
+/* 📌 パネル */
 .panel {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));
   border: 1px solid var(--border);
@@ -275,7 +275,7 @@ main {
   margin: 12px 0 0;
 }
 
-/* タイマー */
+/* ⏱️ タイマー */
 .timer-panel {
   text-align: center;
 }
@@ -399,7 +399,7 @@ main {
   transform: translateY(-1px);
 }
 
-/* 今日の実績 */
+/* 📊 今日の実績 */
 .today-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -473,7 +473,7 @@ main {
   white-space: nowrap;
 }
 
-/* 設定 */
+/* ⚙️ 設定 */
 .settings-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -503,7 +503,7 @@ main {
   background: var(--panel-2);
 }
 
-/* フッター */
+/* 📑 フッター */
 .site-footer {
   color: var(--muted);
   font-size: 0.8rem;
@@ -535,7 +535,7 @@ main {
   color: var(--text);
 }
 
-/* ---------- 5. ユーティリティ・モーション ---------- */
+/* ---------- ✨ ユーティリティ・モーション ---------- */
 @media (max-width: 420px) {
   .nav-links {
     display: none;
