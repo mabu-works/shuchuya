@@ -4,7 +4,7 @@
 // キャッシュ優先（なければ取得して保存）で返す。
 // ==========================================
 
-const CACHE_NAME = "shuchuya-v2";
+const CACHE_NAME = "shuchuya-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -18,9 +18,7 @@ const CORE_ASSETS = [
 
 // インストール時に中核ファイルをキャッシュする
 self.addEventListener("install", (event) => {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
-  );
+  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)));
   self.skipWaiting();
 });
 
@@ -30,10 +28,8 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(
-          keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
-        )
-      )
+        Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))),
+      ),
   );
   self.clients.claim();
 });
@@ -52,6 +48,6 @@ self.addEventListener("fetch", (event) => {
         caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
         return response;
       });
-    })
+    }),
   );
 });

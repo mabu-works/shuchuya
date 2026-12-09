@@ -132,11 +132,7 @@ function updateUI() {
   timeText.textContent = Core.formatTime(timer.remainSec);
   ringFg.style.strokeDashoffset = String(RING_C * (1 - timer.progressFraction()));
   stateText.textContent = Core.stateLabel(timer.running, timer.remainSec, timer.totalSec);
-  startPauseBtn.textContent = Core.startButtonLabel(
-    timer.running,
-    timer.remainSec,
-    timer.totalSec
-  );
+  startPauseBtn.textContent = Core.startButtonLabel(timer.running, timer.remainSec, timer.totalSec);
   document.title = Core.tabTitle(timer, DEFAULT_TITLE);
 }
 

@@ -203,8 +203,7 @@ function buildWeek(stats, today) {
       key: dateKey(d),
       minutes: entry.minutes,
       isToday: i === 0,
-      label:
-        d.getMonth() + 1 + "/" + d.getDate() + "(" + WEEKDAY_LABELS[d.getDay()] + ")",
+      label: d.getMonth() + 1 + "/" + d.getDate() + "(" + WEEKDAY_LABELS[d.getDay()] + ")",
     });
   }
   const max = Math.max(1, ...days.map((d) => d.minutes));

@@ -2,6 +2,14 @@
 
 更新履歴はこのファイルに記録します。見出しは `v版（YYYY-MM-DD）` 形式です。
 
+## v2.0.1（2026-12-09）
+
+### 変更
+
+- コード整形: `.editorconfig` と `.prettierrc.json`（2スペースインデント、LF、末尾改行、ダブルクォート、printWidth 100）を追加し、Web ファイル一式（HTML / CSS / JS / JSON / マニフェスト）を Prettier で統一整形した。挙動・保存形式は変更なし
+- ディレクトリ構造: sabasute 等の他サイトと同じフラット構成（ルートに index.html / style.css / app.js / timer-core.js / sw.js、icons・tests は役割別フォルダ）を現行どおり正とし、変更していない
+- Service Worker のキャッシュ名を `shuchuya-v3` に更新した（整形後のファイル配信を確実にするため）
+
 ## v2.0.0（2026-12-09）
 
 ### 変更

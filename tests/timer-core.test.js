@@ -207,15 +207,15 @@ test("tabTitle: 待機中だけ既定タイトル、それ以外は残り時間�
   const def = "しゅうちゅうや｜集中タイマー";
   assert.equal(
     Core.tabTitle({ running: false, remainSec: 1500, totalSec: 1500, phase: "work" }, def),
-    def
+    def,
   );
   assert.equal(
     Core.tabTitle({ running: true, remainSec: 1499, totalSec: 1500, phase: "work" }, def),
-    "24:59 集中｜しゅうちゅうや"
+    "24:59 集中｜しゅうちゅうや",
   );
   assert.equal(
     Core.tabTitle({ running: true, remainSec: 61, totalSec: 300, phase: "break" }, def),
-    "01:01 休憩｜しゅうちゅうや"
+    "01:01 休憩｜しゅうちゅうや",
   );
 });
 
@@ -277,7 +277,7 @@ test("buildWeek: 全日ゼロでも高さは 0 のまま（最大値は1で割�
 test("保存形式: 設定と統計の JSON 形が従来どおりである", () => {
   assert.equal(
     JSON.stringify(Core.parseSettings('{"work":25,"break":5}')),
-    '{"work":25,"break":5}'
+    '{"work":25,"break":5}',
   );
   const stats = {};
   Core.recordWorkSession(stats, new Date(2026, 10, 28, 8, 0, 0), 25);
