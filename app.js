@@ -1,7 +1,7 @@
 "use strict";
 
 // ==========================================
-// 🍅 しゅうちゅうや ― 画面との接続
+// しゅうちゅうや ― 画面との接続
 // 計算は timer-core.js（ShuchuyaCore）に任せ、ここでは
 // localStorage・音・DOM の入出力だけを扱う。
 // ==========================================
@@ -11,7 +11,7 @@ const DEFAULT_TITLE = document.title;
 const RING_C = 2 * Math.PI * 88; // SVG 円の円周（r=88）
 
 // ------------------------------------------
-// 💾 保存（localStorage）
+// 保存（localStorage）
 // ------------------------------------------
 function readStored(key) {
   try {
@@ -41,7 +41,7 @@ function saveStats() {
 }
 
 // ------------------------------------------
-// 🔔 通知音（Web Audio のサイン波2音チャイム、音源ファイルなし）
+// 通知音（Web Audio のサイン波2音チャイム、音源ファイルなし）
 // ------------------------------------------
 let audioCtx = null;
 
@@ -74,7 +74,7 @@ function playChime(endedPhase) {
 }
 
 // ------------------------------------------
-// ⏱️ タイマー本体と定期実行
+// タイマー本体と定期実行
 // ------------------------------------------
 const timer = new Core.FocusTimer({
   now: () => Date.now(),
@@ -107,7 +107,7 @@ function onTick() {
 }
 
 // ------------------------------------------
-// 🖥️ 画面部品
+// 画面部品
 // ------------------------------------------
 const phaseLabel = document.getElementById("phaseLabel");
 const timeText = document.getElementById("timeText");
@@ -160,7 +160,7 @@ resetBtn.addEventListener("click", () => {
 });
 
 // ------------------------------------------
-// ⚙️ 設定 UI
+// 設定 UI
 // ------------------------------------------
 function applySettingsFromInputs() {
   const next = Core.sanitizeSettings({ work: workInput.value, break: breakInput.value });
@@ -177,7 +177,7 @@ workInput.addEventListener("change", applySettingsFromInputs);
 breakInput.addEventListener("change", applySettingsFromInputs);
 
 // ------------------------------------------
-// 📊 統計表示
+// 統計表示
 // ------------------------------------------
 function renderStats() {
   const today = Core.todayStats(stats, new Date());
@@ -207,7 +207,7 @@ function renderStats() {
 }
 
 // ------------------------------------------
-// 🚀 初期化
+// 初期化
 // ------------------------------------------
 workInput.value = String(settings.work);
 breakInput.value = String(settings.break);
@@ -215,14 +215,14 @@ updateUI();
 renderStats();
 
 // ------------------------------------------
-// 🌙 テーマ切り替え
+// テーマ切り替え
 // ------------------------------------------
 (function initTheme() {
   const root = document.documentElement;
   function apply(theme) {
     root.setAttribute("data-theme", theme);
     const btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = theme === "light" ? "☀️" : "🌙";
+    if (btn) btn.setAttribute("aria-pressed", theme === "light" ? "true" : "false");
   }
   let current = root.getAttribute("data-theme");
   if (current !== "light" && current !== "dark") {

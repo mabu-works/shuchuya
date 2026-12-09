@@ -4,7 +4,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| バージョン | 1.0.0 |
+| バージョン | 2.0.0 |
 | 状態 | 公開中 |
 | 稼働先 | [shuchuya.vercel.app](https://shuchuya.vercel.app)（Vercel） |
 | 実装 | 静的 Web サイト（HTML / CSS / JavaScript、ビルド不要）＋ Windows 版（.NET 8 / WinForms） |
@@ -47,7 +47,7 @@
   - 設定：localStorage `shuchuya-settings-v1` に `{"work": 集中分数, "break": 休憩分数}`
   - 統計：localStorage `shuchuya-stats-v1` に `{ "YYYY-MM-DD": { "sessions": 回数, "minutes": 集中分数 } }`
   - テーマ：localStorage `shuchuya-theme` に `light` / `dark`
-- PWA：`manifest.webmanifest` と `sw.js`（同一オリジン GET をキャッシュ優先で配信、キャッシュ名 `shuchuya-v1`）
+- PWA：`manifest.webmanifest` と `sw.js`（同一オリジン GET をキャッシュ優先で配信、キャッシュ名 `shuchuya-v2`）
 - アイコンは角丸＋日本語1文字の PNG（192px / 512px）
 
 ## 🧪 テスト

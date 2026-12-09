@@ -21,24 +21,35 @@ try {
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<nav class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="#top">🍅 しゅうちゅうや</a>
-    <span class="topbar-links">
-      <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え">🌙</button>
-    </span>
-  </div>
-</nav>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
-<header class="site-header" id="top">
-  <p class="eyebrow">FOCUS TIMER</p>
-  <h1>🍅 しゅうちゅうや</h1>
-  <p class="subtitle">ポモドーロ式 集中タイマー</p>
+<header class="site-header">
+  <nav class="topbar" aria-label="サイト内ナビゲーション">
+    <div class="wrap topbar-in">
+      <a class="brand" href="#top">しゅうちゅうや</a>
+      <ul class="nav-links">
+        <li><a href="#timer">タイマー</a></li>
+        <li><a href="#stats">今日の実績</a></li>
+        <li><a href="#settings">設定</a></li>
+      </ul>
+      <span class="topbar-links">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="テーマ切り替え" aria-pressed="false">
+          <svg class="icon icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4 6.8 6.8 0 0 0 20 13.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </button>
+      </span>
+    </div>
+  </nav>
+  <div class="hero wrap" id="top">
+    <p class="eyebrow">FOCUS TIMER</p>
+    <h1>しゅうちゅうや</h1>
+    <p class="subtitle">ポモドーロ式 集中タイマー</p>
+  </div>
 </header>
 
-<main>
-  <!-- ⏱️ タイマー -->
-  <section class="panel timer-panel">
+<main id="main">
+  <section class="panel timer-panel" id="timer" aria-labelledby="timer-heading">
+    <h2 class="sr-only" id="timer-heading">タイマー</h2>
     <p id="phaseLabel" class="phase-label">集中</p>
     <div class="ring-wrap">
       <svg class="ring" viewBox="0 0 200 200" aria-hidden="true">
@@ -51,15 +62,14 @@ try {
       </div>
     </div>
     <div class="controls">
-      <button id="startPauseBtn" class="primary-btn" type="button">▶ 開始</button>
-      <button id="resetBtn" class="ghost-btn" type="button">↺ リセット</button>
+      <button id="startPauseBtn" class="primary-btn" type="button">開始</button>
+      <button id="resetBtn" class="ghost-btn" type="button">リセット</button>
     </div>
     <p class="hint">集中が終わると自動で休憩に、休憩が終わると自動で次の集中に切り替わります。</p>
   </section>
 
-  <!-- 📊 今日の実績 -->
-  <section class="panel">
-    <h2>今日の実績</h2>
+  <section class="panel" id="stats" aria-labelledby="stats-heading">
+    <h2 id="stats-heading">今日の実績</h2>
     <div class="today-stats">
       <div class="stat-box">
         <span id="todaySessions" class="stat-num">0</span>
@@ -74,9 +84,8 @@ try {
     <div id="weekChart" class="week-chart" role="img" aria-label="直近7日の集中時間の棒グラフ"></div>
   </section>
 
-  <!-- ⚙️ 設定 -->
-  <section class="panel">
-    <h2>設定</h2>
+  <section class="panel" id="settings" aria-labelledby="settings-heading">
+    <h2 id="settings-heading">設定</h2>
     <div class="settings-grid">
       <label>
         集中時間（分）
@@ -92,7 +101,17 @@ try {
 </main>
 
 <footer class="site-footer">
-  <p>しゅうちゅうや ― ポモドーロ・テクニックで集中をサポート</p>
+  <div class="wrap footer-in">
+    <p class="footer-brand">しゅうちゅうや</p>
+    <p class="footer-desc">ポモドーロ・テクニックで集中をサポートする集中タイマーです。</p>
+    <nav aria-label="フッターナビゲーション">
+      <ul class="footer-nav">
+        <li><a href="#timer">タイマー</a></li>
+        <li><a href="#stats">今日の実績</a></li>
+        <li><a href="#settings">設定</a></li>
+      </ul>
+    </nav>
+  </div>
 </footer>
 
 <script src="timer-core.js"></script>
